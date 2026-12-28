@@ -1,0 +1,11 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Play Go · Aaron Zhang</title><link rel="stylesheet" href="style.css?v=2"><script defer src="engine.js"></script><script defer src="game.js"></script></head>
+<body><header><a href="./#go">← Aaron Zhang</a><small>9 × 9 Go</small></header>
+<main class="game">
+<div><small>Monte Carlo tree search</small><h3>Play my Go agent</h3>
+<p>You play black. Choose an intersection to place a stone. Surround a group to capture it. While the agent thinks, larger green circles show moves it explores more often.</p>
+<p id="status" role="status"></p>
+<nav><button class="primary" id="pass">Pass</button><button id="reset">New game</button></nav>
+<details><summary>Rules &amp; implementation</summary><p>Two consecutive passes end the game. Each stone and each empty point surrounded by one color counts for one point. Capture dead stones before passing. No komi. Suicide and immediate board repetition are illegal.</p><p>This JavaScript adaptation of my 9×9 agent searches for about 1.4 seconds per move. It avoids filling its own eyes in simulations and estimates territory after 100 moves.</p></details></div>
+<div><div id="grid" aria-label="Go board"></div><figcaption><span id="count"></span><span id="lead"></span></figcaption></div>
+</main></body></html>

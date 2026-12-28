@@ -8,7 +8,7 @@ function switcher(selector,action){
 }
 switcher('.filters',btn=>{
  const type=btn.textContent;
- all('article').forEach(a=>a.hidden=type!=='All'&&a.dataset.type!==type);
+ all('article[data-type]').forEach(a=>a.hidden=type!=='All'&&a.dataset.type!==type);
  if($('#near-miss').hidden) pause();
 });
 switcher('#choices',btn=>{
@@ -53,23 +53,28 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
  mesh.onpointermove=e=>surface(2*e.offsetX/mesh.clientWidth-1);
  mesh.onpointerleave=()=>surface();
 }
-const board=$('#stones').getContext('2d'),moves=['cc','gg','cg','gc','fc','fd','ed','fe','de','cf','bf','ce','dg','fg','df','be'];
-function draw(count){
- board.clearRect(0,0,560,560);
- board.strokeStyle='#78582e';board.lineWidth=1.6;
- for(let i=40;i<=520;i+=60){
-  board.beginPath();board.moveTo(i,40);board.lineTo(i,520);board.moveTo(40,i);board.lineTo(520,i);board.stroke()
+// Decode the recorded GIF for frame-by-frame playback where supported.
+(async()=>{
+ if(!('ImageDecoder' in window))return;
+ const img=$('#fling'),out=$('#frames'),slider=$('#scrub'),toggle=$('#toggle');
+ try{
+ const decoder=new ImageDecoder({data:await (await fetch(img.src)).arrayBuffer(),type:'image/gif'});
+ await decoder.tracks.ready;
+ const n=decoder.tracks.selectedTrack.frameCount;
+ if(n<2)return;
+ slider.max=n-1;
+ let playing=!matchMedia('(prefers-reduced-motion: reduce)').matches,timer,version=0;
+ async function show(i){
+  clearTimeout(timer);const id=++version;
+  const {image}=await decoder.decode({frameIndex:i});
+  if(id!==version){image.close();return}
+  out.getContext('2d').drawImage(image,0,0);
+  const delay=(image.duration||100000)/1000;image.close();
+  slider.value=i;toggle.textContent=playing?'Pause':'Play';
+  if(playing)timer=setTimeout(()=>show((i+1)%n),delay);
  }
- moves.slice(0,count).forEach((move,i)=>{
-  const [x,y]=[...move].map(l=>40+60*(l.charCodeAt(0)-97));
-  const g=board.createRadialGradient(x-10,y-11,3,x,y,28);
-  g.addColorStop(0,i%2?'white':'#575958');g.addColorStop(1,i%2?'#d7d5cd':'#101418');
-  board.fillStyle=g;board.beginPath();board.arc(x,y,28,0,Math.PI*2);board.fill();
- });
-}
-draw(moves.length);
-let timer;
-$('#step').onclick=e=>{
- clearInterval(timer);let n=1;draw(n);e.target.textContent='Restart ↻';
- timer=setInterval(()=>{draw(++n);if(n===moves.length){clearInterval(timer);e.target.textContent='Replay moves ↻'}},350);
-};
+ toggle.onclick=()=>{playing=!playing;show(+slider.value)};
+ slider.oninput=()=>{playing=false;show(+slider.value)};
+ await show(0);img.hidden=true;out.hidden=false;$('#transport').hidden=false;
+ }catch{img.hidden=false;out.hidden=true;$('#transport').hidden=true}
+})();

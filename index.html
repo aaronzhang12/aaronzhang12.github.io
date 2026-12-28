@@ -4,16 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Aaron Zhang — Research & Projects</title>
-<meta name="description" content="Aaron Zhang, Applied Mathematics and Computer Science at Brown University. Research and projects in robotics, computer vision and AI.">
-<link rel="stylesheet" href="style.css">
-<script defer src="main.js"></script>
+<meta name="description" content="Aaron Zhang, Applied Mathematics and Computer Science at Brown University. Research and projects in AI, machine learning, robotics and computational finance.">
+<link rel="stylesheet" href="style.css?v=2">
+<script defer src="main.js?v=2"></script><script defer src="engine.js"></script><script defer src="game.js"></script>
 </head>
 <body id="top">
-<header><a class="mark" href="#top" aria-label="Aaron Zhang home">A<span>Z</span></a><nav><a href="#work">Work</a><a href="https://github.com/aaronzhang12">GitHub ↗</a><a href="https://www.linkedin.com/in/aaron-zhang-2b573a299/">LinkedIn ↗</a><a href="mailto:aaron_zhang3@brown.edu">Email ↗</a></nav></header>
+<header><a class="mark" href="#top" aria-label="Aaron Zhang home">A<span>Z</span></a><nav><a href="#work">Work</a><a href="#company">Company</a><a href="https://github.com/aaronzhang12">GitHub ↗</a><a href="https://www.linkedin.com/in/aaron-zhang-2b573a299/">LinkedIn ↗</a><a href="mailto:aaron_zhang3@brown.edu">Email ↗</a></nav></header>
 <main>
 <section class="hero">
 <div><h1>Aaron Zhang</h1>
-<p>I study applied mathematics and computer science at Brown University. I’m interested in how robots see the world and decide what to do next.</p>
+<p>I study applied mathematics and computer science at Brown University. My interests span AI and machine learning, particularly vision-language models, robotics, and computational finance.</p>
 </div>
 <canvas id="mesh" width="1000" height="640" role="img" aria-label="A wireframe cloth surface that moves with the pointer"></canvas>
 </section>
@@ -30,35 +30,46 @@
 <figcaption><button id="play">▶ &nbsp; Play both</button><button id="answer" aria-expanded="false" aria-controls="result">Which one failed? +</button></figcaption>
 <div hidden id="result">B failed. The bowl had to land within 3 cm of the plate’s center. A landed 2.9 cm away and B landed 3.7 cm away.</div></figure>
 </article>
+<article data-type="Research" id="voices">
+<div class="copy"><small>02 &nbsp; / &nbsp; Language models &nbsp;·&nbsp; AAMAS 2027</small>
+<h3>Counting Voices, Not Views</h3>
+<p>When language models summarize public input, repeating one opinion in different words can make it look more popular. We built a system that lists each distinct argument once before writing a consensus statement.</p>
+<p class="credit">With Kanpat Vesessook and Kevin Yang</p>
+<nav><a href="https://openreview.net/forum?id=VePabdFZ2s#discussion">OpenReview (restricted) ↗</a></nav></div>
+<figure class="audit"><small>Two extra submissions, one opinion</small>
+<h4>How far did the consensus shift?</h4>
+<div>Habermas Machine <strong>12 points</strong></div><i style="--v:100%"></i>
+<div>Our count-free mediator <strong>2 points</strong></div><i style="--v:16.667%"></i>
+<p>Change on a 100-point scale after adding two paraphrases to real opinions.</p></figure></article>
 <article data-type="Projects" id="copilot">
-<div class="copy"><small>02 &nbsp; / &nbsp; Computer vision &nbsp;·&nbsp; Quest 3</small>
+<div class="copy"><small>03 &nbsp; / &nbsp; Computer vision &nbsp;·&nbsp; Quest 3</small>
 <h3>AR Task Copilot</h3>
 <p>Give our headset a photo of a finished setup and it guides you through recreating it, one object at a time. I built the perception pipeline that identifies objects and estimates their positions as the scene changes.</p>
 <nav><a href="https://github.com/aaronzhang12/ar_task_copilot/blob/main/CV_Final_Poster.pptx.pdf">Presentation ↗</a><a href="https://github.com/aaronzhang12/ar_task_copilot">Code ↗</a></nav></div>
-<figure><img id="scene" src="assets/19.jpg" alt="Detected objects in a tabletop assembly">
-<figcaption id="choices"><button aria-pressed="true" data-src="19">Detections</button><button aria-pressed="false" data-src="goal">Goal photo</button><button aria-pressed="false" data-src="17">Headset</button><button aria-pressed="false" data-src="7">Occlusion</button></figcaption></figure>
+<figure><img id="scene" src="assets/quest.jpg" alt="Quest headset guidance showing where to place the green tray">
+<figcaption id="choices"><button aria-pressed="true" data-src="quest">Guidance</button><button aria-pressed="false" data-src="19">Detections</button><button aria-pressed="false" data-src="goal">Goal photo</button><button aria-pressed="false" data-src="17">Checking</button><button aria-pressed="false" data-src="7">Occlusion</button></figcaption></figure>
 </article>
 <article data-type="Research" id="cloth">
-<div class="copy"><small>03 &nbsp; / &nbsp; Deep learning &nbsp;·&nbsp; SoftGym</small>
-<h3>Folding unfamiliar cloth</h3>
-<p>Does watching a robot lift a piece of fabric help it fold that material? I tested this in simulation. Across ten new fabrics, the model folded just as well when I swapped in a video of a different fabric.</p>
-<nav><a href="https://github.com/aaronzhang12/dl_final_project/blob/main/adafold_reproduction/results/TABLE.md">Results ↗</a><a href="https://github.com/aaronzhang12/dl_final_project">Code ↗</a></nav></div>
-<figure class="cloth"><img src="assets/fold.png" alt="SoftGym pilot showing a flat square, the lift and the final fold">
-<div>Mean overlap after folding</div>
-<label>Matching video <i style="--v:77.5%"></i>77.5%</label>
-<label>Swapped video <i style="--v:77.97%"></i>78.0%</label></figure>
+<div class="copy"><small>04 &nbsp; / &nbsp; Deep learning &nbsp;·&nbsp; SoftGym</small>
+<h3>Folding and tossing cloth</h3>
+<p>Can one motion work across different fabrics? I tested nine folding paths and picked one using 144 training folds. On ten simulated materials, that fixed path averaged 78.34% overlap, narrowly ahead of AdaFold (77.83%) and a model that chose a path from a lift video (77.26%).</p>
+<p class="credit">In a separate towel toss, I kept the swing fixed and changed where the grippers picked up the cloth.</p>
+<nav><a href="https://github.com/aaronzhang12/dl_final_project/blob/main/adafold_reproduction/feedback_budget/results/BENCHMARK.md">Fold results ↗</a><a href="https://github.com/aaronzhang12/dl_final_project/tree/main/Towel%20fling%20visuals/Pickup%20experiment">Toss results ↗</a><a href="https://github.com/aaronzhang12/dl_final_project">Code ↗</a></nav></div>
+<figure class="cloth"><img id="fling" src="assets/fling.gif" alt="Towel toss comparing FlingBot and wide right pickups"><canvas hidden id="frames" width="600" height="488" aria-label="Same towel and swing with two different pickups"></canvas>
+<figcaption hidden id="transport"><button id="toggle">Play</button><input id="scrub" type="range" value="0" min="0" aria-label="Towel toss frame"></figcaption></figure>
 </article>
 <article data-type="Projects" id="go">
-<div class="copy"><small>04 &nbsp; / &nbsp; Game AI &nbsp;·&nbsp; Python</small>
+<div class="copy"><small>05 &nbsp; / &nbsp; Game AI &nbsp;·&nbsp; Python</small>
 <h3>Go agent</h3>
-<p>My agent took first place in Brown’s AI class tournament against over 100 other student algorithms. I used Monte Carlo tree search and territory estimates to decide which moves were worth exploring under a tight time limit.</p></div>
-<figure><div class="board"><canvas width="560" height="560" id="stones" role="img" aria-label="Illustrative Go opening on a nine by nine board"></canvas></div><figcaption>Illustrative opening <button id="step">Replay moves ↻</button></figcaption></figure>
-</article>
-<article data-type="Projects" id="raku">
-<div class="copy"><small>05 &nbsp; / &nbsp; Co-founder &amp; CEO</small><h3>RakuReach</h3>
+<p>My agent took first place in Brown’s AI class tournament against over 100 other student algorithms. I used Monte Carlo tree search and territory estimates to decide which moves were worth exploring under a tight time limit.</p><nav><a href="go.html">Play the 9×9 browser version ↗</a></nav></div>
+<figure><div class="board"><div id="grid" role="img" aria-label="Monte Carlo search visit map"></div>
+<div class="legend"><span id="count"></span><span id="lead"></span></div></div>
+<figcaption>Larger circles mean more visits <button id="run">Run search ↻</button></figcaption></figure></article>
+<section id="company"><h2>Company</h2>
+<article id="raku"><div class="copy"><small>Co-founder &amp; CEO</small><h3>RakuReach</h3>
 <p>I co-founded RakuReach to help students find people to talk to during recruiting. It researches contacts, drafts an introduction for review and keeps track of who needs a follow-up.</p>
 <nav><a href="https://www.rakureach.net/">Visit RakuReach ↗</a></nav></div>
 <a class="letter" href="https://www.rakureach.net/#meet-raku"><div><small>RakuReach &nbsp; / &nbsp; Sample draft</small><h4>A question about your lab</h4>Hi Maya,<br><br>I saw your demo of a robot folding a towel. How did you decide where the gripper should pick it up?<hr>See how Raku works ↗</div></a>
-</article></main>
+</article></section></main>
 <footer>Aaron Zhang<a href="#top">Back to top ↑</a></footer>
 </body></html>
