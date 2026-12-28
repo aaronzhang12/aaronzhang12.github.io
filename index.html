@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aaron Zhang — Research & Projects</title>
+<meta name="description" content="Aaron Zhang, Applied Mathematics and Computer Science at Brown University. Research and projects in robotics, computer vision and AI.">
+<link rel="stylesheet" href="style.css">
+<script defer src="main.js"></script>
+</head>
+<body id="top">
+<header><a class="mark" href="#top" aria-label="Aaron Zhang home">A<span>Z</span></a><nav><a href="#work">Work</a><a href="https://github.com/aaronzhang12">GitHub ↗</a><a href="https://www.linkedin.com/in/aaron-zhang-2b573a299/">LinkedIn ↗</a><a href="mailto:aaron_zhang3@brown.edu">Email ↗</a></nav></header>
+<main>
+<section class="hero">
+<div><h1>Aaron Zhang</h1>
+<p>I study applied mathematics and computer science at Brown University. I’m interested in how robots see the world and decide what to do next.</p>
+</div>
+<canvas id="mesh" width="1000" height="640" role="img" aria-label="A wireframe cloth surface that moves with the pointer"></canvas>
+</section>
+<div id="work"><h2>Selected work</h2><div class="filters"><button aria-pressed="true">All</button><button aria-pressed="false">Research</button><button aria-pressed="false">Projects</button></div></div>
+<article data-type="Research" id="near-miss">
+<div class="copy"><small>01 &nbsp; / &nbsp; Robotics &nbsp;·&nbsp; ICLR 2027</small>
+<h3>Near-Miss</h3>
+<p>Can a model tell when a robot almost gets it right? We found that vision-language reward models often mistake close failures for successes, even when they easily spot larger errors.</p>
+<p class="credit">With Kevin Yang and Kanpat Vesessook</p>
+<nav><a href="https://nearmiss-eval.github.io/">Interactive paper ↗</a><a href="https://openreview.net/pdf?id=OAen4KgX4Q">PDF ↗</a><a href="https://github.com/Keviny2007/nearmiss">Code ↗</a></nav></div>
+<figure><div class="pair">
+<div><video muted playsinline preload="metadata" src="assets/0.mp4" poster="assets/0.jpg" aria-label="Robot placing a bowl, trial A"></video><b>A</b></div>
+<div><video muted playsinline preload="metadata" src="assets/1.mp4" poster="assets/1.jpg" aria-label="Robot placing a bowl, trial B"></video><b>B</b></div></div>
+<figcaption><button id="play">▶ &nbsp; Play both</button><button id="answer" aria-expanded="false" aria-controls="result">Which one failed? +</button></figcaption>
+<div hidden id="result">B failed. The bowl had to land within 3 cm of the plate’s center. A landed 2.9 cm away and B landed 3.7 cm away.</div></figure>
+</article>
+<article data-type="Projects" id="copilot">
+<div class="copy"><small>02 &nbsp; / &nbsp; Computer vision &nbsp;·&nbsp; Quest 3</small>
+<h3>AR Task Copilot</h3>
+<p>Give our headset a photo of a finished setup and it guides you through recreating it, one object at a time. I built the perception pipeline that identifies objects and estimates their positions as the scene changes.</p>
+<nav><a href="https://github.com/aaronzhang12/ar_task_copilot/blob/main/CV_Final_Poster.pptx.pdf">Presentation ↗</a><a href="https://github.com/aaronzhang12/ar_task_copilot">Code ↗</a></nav></div>
+<figure><img id="scene" src="assets/19.jpg" alt="Detected objects in a tabletop assembly">
+<figcaption id="choices"><button aria-pressed="true" data-src="19">Detections</button><button aria-pressed="false" data-src="goal">Goal photo</button><button aria-pressed="false" data-src="17">Headset</button><button aria-pressed="false" data-src="7">Occlusion</button></figcaption></figure>
+</article>
+<article data-type="Research" id="cloth">
+<div class="copy"><small>03 &nbsp; / &nbsp; Deep learning &nbsp;·&nbsp; SoftGym</small>
+<h3>Folding unfamiliar cloth</h3>
+<p>Does watching a robot lift a piece of fabric help it fold that material? I tested this in simulation. Across ten new fabrics, the model folded just as well when I swapped in a video of a different fabric.</p>
+<nav><a href="https://github.com/aaronzhang12/dl_final_project/blob/main/adafold_reproduction/results/TABLE.md">Results ↗</a><a href="https://github.com/aaronzhang12/dl_final_project">Code ↗</a></nav></div>
+<figure class="cloth"><img src="assets/fold.png" alt="SoftGym pilot showing a flat square, the lift and the final fold">
+<div>Mean overlap after folding</div>
+<label>Matching video <i style="--v:77.5%"></i>77.5%</label>
+<label>Swapped video <i style="--v:77.97%"></i>78.0%</label></figure>
+</article>
+<article data-type="Projects" id="go">
+<div class="copy"><small>04 &nbsp; / &nbsp; Game AI &nbsp;·&nbsp; Python</small>
+<h3>Go agent</h3>
+<p>My agent took first place in Brown’s AI class tournament against over 100 other student algorithms. I used Monte Carlo tree search and territory estimates to decide which moves were worth exploring under a tight time limit.</p></div>
+<figure><div class="board"><canvas width="560" height="560" id="stones" role="img" aria-label="Illustrative Go opening on a nine by nine board"></canvas></div><figcaption>Illustrative opening <button id="step">Replay moves ↻</button></figcaption></figure>
+</article>
+<article data-type="Projects" id="raku">
+<div class="copy"><small>05 &nbsp; / &nbsp; Co-founder &amp; CEO</small><h3>RakuReach</h3>
+<p>I co-founded RakuReach to help students find people to talk to during recruiting. It researches contacts, drafts an introduction for review and keeps track of who needs a follow-up.</p>
+<nav><a href="https://www.rakureach.net/">Visit RakuReach ↗</a></nav></div>
+<a class="letter" href="https://www.rakureach.net/#meet-raku"><div><small>RakuReach &nbsp; / &nbsp; Sample draft</small><h4>A question about your lab</h4>Hi Maya,<br><br>I saw your demo of a robot folding a towel. How did you decide where the gripper should pick it up?<hr>See how Raku works ↗</div></a>
+</article></main>
+<footer>Aaron Zhang<a href="#top">Back to top ↑</a></footer>
+</body></html>
